@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'app_bottom_nav.dart';
 
 /// Tab 轻点由子项处理；超过滑动阈值后才跟手拖胶囊，松手再落定。
 class TabBarSlideHandler extends StatefulWidget {
