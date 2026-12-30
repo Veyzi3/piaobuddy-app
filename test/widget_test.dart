@@ -15,4 +15,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('附近充电站'), findsOneWidget);
   });
+
+  testWidgets('Home hero opens vehicle preview page', (WidgetTester tester) async {
+    await tester.pumpWidget(const PiaobuddyApp());
+    await tester.tap(find.text('3D 看车'));
+    await tester.pumpAndSettle();
+    expect(find.text('车辆预览'), findsOneWidget);
+    expect(find.text('我的座驾'), findsNothing);
+  });
 }

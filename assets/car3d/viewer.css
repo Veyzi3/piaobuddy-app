@@ -1,0 +1,570 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: #18211d;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 22px;
+  background: radial-gradient(120% 95% at 50% 30%, #ffffff 0%, #f1f5ed 55%, #e5ecdf 100%);
+  box-shadow: inset 0 0 0 1px rgba(24, 33, 29, 0.06);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+#canvas:active {
+  cursor: grabbing;
+}
+
+/* ---------- 顶部信息 ---------- */
+
+.top-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(24, 33, 29, 0.06);
+  box-shadow: 0 2px 8px rgba(24, 33, 29, 0.05);
+  color: #4f7841;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6f9250;
+  box-shadow: 0 0 0 3px rgba(111, 146, 80, 0.16);
+}
+
+.hint {
+  max-width: 210px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(246, 248, 246, 0.72);
+  color: #7d867f;
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.35s ease;
+}
+
+.stage[data-selected="true"] .hint {
+  opacity: 0;
+}
+
+/* ---------- 右上按钮 ---------- */
+
+.top-right {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 6px;
+  z-index: 4;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(24, 33, 29, 0.07);
+  background: rgba(255, 255, 255, 0.86);
+  color: #18211d;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(24, 33, 29, 0.06);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.icon-btn:hover {
+  background: #ffffff;
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid #4f7841;
+  outline-offset: 2px;
+}
+
+.icon-btn.is-active {
+  background: #c7f36b;
+  border-color: rgba(79, 120, 65, 0.18);
+  color: #18211d;
+}
+
+/* ---------- 底部控制区 ---------- */
+
+.dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.view-bar,
+.colors,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(24, 33, 29, 0.06);
+  box-shadow: 0 4px 16px rgba(24, 33, 29, 0.09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.view-bar {
+  gap: 2px;
+  padding: 4px;
+}
+
+.view-chip {
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #18211d;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.view-chip:active {
+  transform: scale(0.94);
+}
+
+.view-chip.is-active {
+  background: #c7f36b;
+  font-weight: 600;
+}
+
+.view-chip:focus-visible,
+.toggle-chip:focus-visible {
+  outline: 2px solid #4f7841;
+  outline-offset: 2px;
+}
+
+.colors {
+  gap: 9px;
+  padding: 6px 11px;
+}
+
+.action-bar {
+  max-width: 100%;
+}
+
+.actions {
+  gap: 2px;
+  padding: 4px;
+}
+
+.toggle-chip {
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #18211d;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.toggle-chip:active {
+  transform: scale(0.94);
+}
+
+.toggle-chip[aria-pressed="true"] {
+  background: #c7f36b;
+  font-weight: 600;
+}
+
+.swatch {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(24, 33, 29, 0.14), inset 0 -2px 4px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.swatch:active {
+  transform: scale(0.96);
+}
+
+.swatch:focus-visible {
+  outline: 2px solid #4f7841;
+  outline-offset: 3px;
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #4f7841, inset 0 -2px 4px rgba(0, 0, 0, 0.16);
+  transform: scale(1.08);
+}
+
+/* ---------- 部件信息卡 ---------- */
+
+.part-card {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 136px;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 9px 11px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(24, 33, 29, 0.06);
+  box-shadow: 0 10px 28px rgba(24, 33, 29, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 5;
+  pointer-events: auto;
+  animation: card-in 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.part-card[hidden] {
+  display: none;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.part-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.part-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.part-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #18211d;
+  letter-spacing: 0.2px;
+}
+
+.part-spec {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #4f7841;
+  background: #ecf6dd;
+  border-radius: 6px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.part-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5ed;
+  color: #7d867f;
+  cursor: pointer;
+}
+
+.part-close:hover {
+  background: #e6ede0;
+  color: #18211d;
+}
+
+.part-desc {
+  margin-top: 3px;
+  color: #7d867f;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+/* ---------- 3D 锚点标签 ---------- */
+
+.pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  background: rgba(24, 33, 29, 0.9);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(24, 33, 29, 0.24);
+  z-index: 3;
+  will-change: transform;
+}
+
+.pin[hidden] {
+  display: none;
+}
+
+.pin-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c7f36b;
+}
+
+/* ---------- 加载态 ---------- */
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: radial-gradient(120% 95% at 50% 30%, #ffffff 0%, #f1f5ed 55%, #e5ecdf 100%);
+  z-index: 6;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.stage[data-state="ready"] .loading {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #e1e7df;
+  border-top-color: #4f7841;
+  animation: spin 0.9s linear infinite;
+}
+
+.stage[data-state="error"] .spinner {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  color: #7d867f;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+}
+
+.progress {
+  width: 128px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e1e7df;
+  overflow: hidden;
+}
+
+.stage[data-state="error"] .progress {
+  display: none;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4f7841, #8fc255);
+  transition: width 0.2s ease;
+}
+
+/* ---------- 窄屏 / 矮屏适配 ---------- */
+
+@media (max-width: 360px) {
+  .hint {
+    max-width: 168px;
+    font-size: 9.5px;
+  }
+
+  .dock {
+    gap: 6px;
+    bottom: 10px;
+    padding: 0 8px;
+  }
+
+  .view-chip,
+  .toggle-chip {
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .colors {
+    gap: 7px;
+    padding: 5px 9px;
+  }
+
+  .swatch {
+    width: 18px;
+    height: 18px;
+  }
+
+  .part-card {
+    left: 8px;
+    right: 8px;
+    bottom: 126px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-height: 520px) {
+  .dock {
+    gap: 5px;
+    bottom: 8px;
+  }
+
+  .view-chip,
+  .toggle-chip {
+    height: 24px;
+    padding: 0 10px;
+  }
+
+  .colors {
+    padding: 4px 9px;
+  }
+
+  .swatch {
+    width: 18px;
+    height: 18px;
+  }
+
+  .part-card {
+    bottom: 118px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+
+  .part-card {
+    animation: none;
+  }
+
+  .progress-bar,
+  .icon-btn,
+  .swatch,
+  .hint,
+  .view-chip,
+  .toggle-chip {
+    transition: none;
+  }
+}

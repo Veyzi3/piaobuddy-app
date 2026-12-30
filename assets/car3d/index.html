@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>3D 车辆预览</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./viewer.css">
+</head>
+<body>
+  <div id="stage" class="stage" data-state="loading">
+    <canvas id="canvas" aria-label="车辆 3D 模型：拖动旋转，双指缩放或平移，点击部件查看信息"></canvas>
+
+    <div id="pin" class="pin" hidden>
+      <i class="pin-dot"></i>
+      <span id="pin-label"></span>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="spinner" id="spinner"></div>
+      <div class="loading-text" id="loading-text">正在加载 3D 模型…</div>
+      <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+
+    <div class="top-left">
+      <span class="badge" id="badge"><i class="badge-dot"></i><span id="badge-text">3D 实时预览</span></span>
+      <span class="hint" id="hint">单指旋转 · 双指缩放 · 点击部件</span>
+    </div>
+
+    <div class="top-right">
+      <button id="btn-auto" class="icon-btn is-active" type="button" aria-label="自动旋转" aria-pressed="true" title="自动旋转">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"></path>
+          <path d="M21 3v5h-5"></path>
+          <path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"></path>
+          <path d="M3 21v-5h5"></path>
+        </svg>
+      </button>
+      <button id="btn-reset" class="icon-btn" type="button" aria-label="重置视角" title="重置视角">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12a8 8 0 1 0 2.7-6"></path>
+          <path d="M4 4v5h5"></path>
+          <circle cx="12" cy="12" r="2.4"></circle>
+        </svg>
+      </button>
+    </div>
+
+    <div id="part-card" class="part-card" hidden>
+      <div class="part-head">
+        <span class="part-title-wrap">
+          <span id="part-title" class="part-title"></span>
+          <span id="part-spec" class="part-spec"></span>
+        </span>
+        <button id="part-close" class="part-close" type="button" aria-label="关闭部件信息">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="part-desc" class="part-desc"></div>
+    </div>
+
+    <div class="dock">
+      <div class="view-bar" id="view-bar" role="group" aria-label="切换视角">
+        <button class="view-chip is-active" type="button" data-view="front" aria-pressed="true">前侧</button>
+        <button class="view-chip" type="button" data-view="side" aria-pressed="false">侧面</button>
+        <button class="view-chip" type="button" data-view="rear" aria-pressed="false">车尾</button>
+        <button class="view-chip" type="button" data-view="top" aria-pressed="false">俯视</button>
+        <button class="view-chip" type="button" data-view="interior" aria-pressed="false">内饰</button>
+      </div>
+
+      <div class="colors" id="colors" role="group" aria-label="切换车漆颜色"></div>
+
+      <div class="actions" id="actions" role="group" aria-label="车辆控制">
+        <button class="toggle-chip" type="button" data-action="doorL" aria-pressed="false">左门</button>
+        <button class="toggle-chip" type="button" data-action="doorR" aria-pressed="false">右门</button>
+        <button class="toggle-chip" type="button" data-action="windows" aria-pressed="false">车窗</button>
+        <button class="toggle-chip" type="button" data-action="lights" aria-pressed="false">大灯</button>
+        <button class="toggle-chip" type="button" data-action="cabin" aria-pressed="false">座舱灯</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>

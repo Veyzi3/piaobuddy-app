@@ -11,6 +11,7 @@ import '../widgets/app_toast.dart';
 import '../widgets/section_header.dart';
 import '../widgets/tab_page_scroll.dart';
 import 'remote_controls_page.dart';
+import 'vehicle_preview_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -328,21 +329,72 @@ class _VehicleHero extends StatelessWidget {
 
   final VehicleState vehicle;
 
+  void _openPreview(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const VehiclePreviewPage()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(
-          height: 209,
-          width: double.infinity,
-          child: Image.asset(
-            'assets/images/car.png',
-            fit: BoxFit.contain,
-            alignment: Alignment.center,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.pageHorizontal),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _openPreview(context),
+            child: SizedBox(
+              height: 209,
+              width: double.infinity,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/car.png',
+                    fit: BoxFit.contain,
+                    alignment: Alignment.center,
+                  ),
+                  Positioned(
+                    top: 8,
+                    right: 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: AppColors.card,
+                        borderRadius: BorderRadius.circular(999),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x1418211D),
+                            blurRadius: 12,
+                            offset: Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.view_in_ar_rounded, size: 14, color: AppColors.accentGreen),
+                          SizedBox(width: 5),
+                          Text(
+                            '3D 看车',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
         Transform.translate(
-          offset: const Offset(0, -20),
+          offset: const Offset(0, -14),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

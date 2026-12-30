@@ -37,6 +37,10 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # Android / iOS 车辆 3D 预览（WebView 加载本地 three.js 页面）
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -61,6 +65,15 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/car3d/
+    - assets/car3d/models/
+    - assets/car3d/vendor/
+    - assets/car3d/vendor/addons/
+    - assets/car3d/vendor/addons/controls/
+    - assets/car3d/vendor/addons/environments/
+    - assets/car3d/vendor/addons/loaders/
+    - assets/car3d/vendor/addons/utils/
+    - assets/car3d/vendor/draco/gltf/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
